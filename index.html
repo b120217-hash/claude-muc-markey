@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>慕尼黑超市購物清單｜德瑞義6人自由行</title>
+<style>
+:root{--bg:#f6f3ec;--cd:#fff;--tx:#2b2b2b;--mu:#6b6b6b;--ac:#c0392b;--g:#2f7d6b;--bd:#e3ddd0;--hl:#fff4d6}
+@media(prefers-color-scheme:dark){:root{--bg:#17191c;--cd:#22262a;--tx:#ececec;--mu:#a0a4a8;--ac:#ff7a66;--g:#5cc2a8;--bd:#363b40;--hl:#3a3320}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.w{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:20px;margin:6px 0 2px}h2{font-size:17px;margin:16px 0 8px}h3{font-size:15px;margin:0 0 4px}
+.mu{color:var(--mu);font-size:13px}
+.cd{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:12px;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sp{grid-column:span 2}
+.menu{border:1px solid var(--bd);background:var(--cd);border-radius:12px;padding:14px 10px;text-align:center;font-size:15px;cursor:pointer;color:var(--tx)}
+.menu b{display:block;font-size:26px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:1px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:99px;padding:5px 12px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.it{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--bd)}
+.it:last-child{border:0}.it input{margin-top:5px;width:18px;height:18px;flex:none}
+.it.done .nm{text-decoration:line-through;color:var(--mu)}
+.nm{font-weight:600}.tg{display:inline-block;font-size:11px;border-radius:5px;padding:0 6px;margin:2px 4px 0 0;background:var(--hl);color:var(--tx);font-weight:400}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+button.home{display:block;width:100%;margin:26px 0 0;padding:13px;border:0;border-radius:12px;background:var(--ac);color:#fff;font-size:16px;cursor:pointer}
+.back{background:none;border:0;color:var(--g);font-size:14px;padding:0;cursor:pointer}
+details{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:8px 0}
+summary{font-weight:600;cursor:pointer}details p{margin:6px 0}
+.warn{background:var(--hl);border-radius:10px;padding:10px;margin:8px 0;font-size:14px}
+.big{font-size:22px;font-weight:700;color:var(--g)}
+.day{border-left:4px solid var(--g);padding-left:10px}.day.shop{border-color:var(--ac)}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+.sec{display:none}.sec.on{display:block}
+</style></head><body><div class="w">
+
+<section id="home" class="sec on">
+<h1>🛒 慕尼黑超市購物清單</h1>
+<div class="mu">德國・瑞士・義大利自由行｜6位成人（2家庭）｜2027/1/27–2/15<br>慕尼黑住：Hampton by Hilton Munich City West（Landsberger Str. 114，含早餐）</div>
+<div class="cd" id="stat"></div>
+<div class="warn">📌 依行程表重新整理的重點：<br>① 慕尼黑 1/28–1/31 飯店有早餐，採買的食材從 <b>2/1 琉森</b>才開始用。<br>② 琉森飯店（不含早餐）多半無廚房 → 琉森只做<b>冷食早餐</b>與<b>沖泡午餐</b>；<b>熱食都在因特拉肯公寓</b>（2/4–2/7）。<br>③ 生肉放到 2/4 才用，不適合從慕尼黑帶 → <b>改到因特拉肯 Coop／Migros 補買</b>（清單內「瑞士補買」）。<br>④ 1/31(日) 超市休息，請在 1/28–1/30 買完。</div>
+<div class="grid" style="margin-top:10px">
+<div class="menu sp" onclick="go('trip')"><b>🗓️</b>行程與餐食對照<br><span class="mu">採買日・住宿・每日餐食</span></div>
+<div class="menu" onclick="go('shop')"><b>🏪</b>1. 各家超市建議<br><span class="mu">可選擇食材</span></div>
+<div class="menu" onclick="go('plan')"><b>📋</b>2. 預訂購買清單<br><span class="mu">種類・份量・勾選</span></div>
+<div class="menu" onclick="go('store')"><b>🧊</b>3. 保存方式與期限<br><span class="mu">冷凍・冷藏・常溫</span></div>
+<div class="menu" onclick="go('cook')"><b>🍳</b>4. 各餐烹調建議<br><span class="mu">早餐・午餐・晚餐</span></div>
+<div class="menu sp" onclick="go('bag')"><b>🧳</b>5. 行李空間檢討</div>
+</div></section>
+
+<section id="trip" class="sec"><button class="back" onclick="go('home')">← 主選單</button>
+<h1>行程與餐食對照</h1><div class="mu">來源：你上傳的行程表（1/27–2/10 有用到食材的部分）。紅線＝採買日。</div>
+<div id="tripList"></div>
+<div class="mu">2/11 起（盧加諾、米蘭）不再自炊。若 Alpegloggli 公寓沒有電鍋／爐具，請先向房東確認。</div></section>
+
+<section id="shop" class="sec"><button class="back" onclick="go('home')">← 主選單</button>
+<h1>1. 各家超市建議</h1><div class="mu">點選超市，下方顯示建議在該店購買的食材</div>
+<div id="shopCards"></div><div class="chips" id="shopChips"></div><div class="cd" id="shopList"></div></section>
+
+<section id="plan" class="sec"><button class="back" onclick="go('home')">← 主選單</button>
+<h1>2. 預訂購買的食材與份量</h1><div class="mu">以 6 人計；勾選後自動記錄在此裝置（同行者可各自開啟檔案）</div>
+<div class="cd"><div id="prog" class="mu"></div><div class="bar"><i id="pb" style="width:0"></i></div></div>
+<div class="chips" id="dayChips"></div><div id="planList"></div></section>
+
+<section id="store" class="sec"><button class="back" onclick="go('home')">← 主選單</button>
+<h1>3. 保存方式與期限</h1><div class="mu">期限以「包裝上的日期」為準，下列為一般估計</div>
+<div class="warn">🥇 使用順序：番茄、小黃瓜、火腿片、優格（2/1–2/5 先用）→ 大白菜、高麗菜、豆腐、泡菜、香腸、罐頭（後用）。琉森飯店請確認有無小冰箱；冬季戶外低溫，無冰箱時可暫放窗邊陰涼處（不可曬太陽、不可凍結）。</div>
+<div id="storeList"></div></section>
+
+<section id="cook" class="sec"><button class="back" onclick="go('home')">← 主選單</button>
+<h1>4. 建議各餐烹調方式</h1>
+<div class="warn">🍲 保溫罐用法：先倒滾水預熱 5 分鐘，再裝 90°C 以上熱食並裝滿；建議 6 小時內吃完。沖泡型午餐需要「滾水」：請確認琉森與策馬特飯店房間有電熱水壺，沒有的話可買小型電熱水壺（清單選配），或向櫃台／早餐區要滾水。</div>
+<div id="cookList"></div></section>
+
+<section id="bag" class="sec"><button class="back" onclick="go('home')">← 主選單</button>
+<h1>5. 行李空間檢討</h1><div id="bagBox"></div></section>
+
+<div class="mu" style="margin-top:22px">資料來源（網路）：飯店地址 Hilton／訂房網；超市營業時間 orte.muenchen.de、rewe.de、nochoffen.de（Go Asia）；瑞士海關免稅額 bazg.admin.ch。價格為估價，營業時間請於出發前再核對。</div>
+</div>
+<script>
+// [類別,品名,數量,份數說明,店,日,價(€；瑞士項目為CHF),kg,保存(F冷凍/C冷藏/R常溫),期限,可瑞士補買或可省略]
+const D=[
+['b','全麥吐司 Vollkorn-Toast 500g','5包','約60片＝6人×2片×5天（2/1–2/5）','d',29,5.5,2.5,'R','未開封約5–10天(看包裝)；開封後3–5天',0],
+['b','雞蛋 Eier（10入盒）','3盒＝30顆','水煮蛋12(2/5–2/8)＋滷蛋6＋番茄炒蛋8＋備用4','d',29,9.6,1.8,'R','約3–4週；冬季涼處可放；裝硬盒防破',0],
+['b','起司片 Gouda-Scheiben 200g','3包','約30片＝6人×1片×5天','d',29,5.7,0.6,'C','未開封3–4週；開封後1週內',0],
+['b','火雞胸／煮火腿切片 100–150g','4包','約28片＝6人×1片×5天','d',29,6.8,0.5,'C','未開封約2–3週；開封後3天內',0],
+['b','鮪魚罐 185g','6罐','鮪魚三明治3天，每天2罐','d',29,7.8,1.1,'R','2年以上；開罐後冷藏1–2天',0],
+['b','美乃滋（擠壓瓶250ml）','1瓶','三明治3天','d',29,1.6,0.3,'R','未開封約6個月；開封冷藏1個月',0],
+['b','花生醬350g＋果醬450g','各1罐','吐司5天抹醬','d',29,5,0.9,'R','未開封數月；開封後1–2個月',0],
+['b','奶油 Butter 250g','1塊','吐司5天','d',29,2.4,0.25,'C','冷藏約6週',0],
+['b','燕麥片500g＋Müsli 750g','各1包','冷食麥片早餐3天(2/6–2/8)×6人','d',29,3.4,1.25,'R','6–12個月；開封後1–2個月',0],
+['b','原味優格 500g','3杯','麥片早餐3天，每天1杯（也可到瑞士再買）','d',29,3,1.5,'C','未開封約2–3週；開封後3天',1],
+['b','蘋果＋橘子','蘋果2袋(1.5kg)＋橘子1kg','早餐水果＋高山點心','d',29,8.5,4,'R','蘋果涼處3–4週；橘子1–2週',1],
+['b','番茄 1.5kg','1.5kg','三明治＋番茄炒蛋(2/5)','d',29,3.5,1.5,'C','5–7天，優先使用',1],
+['b','小黃瓜 Salatgurke','3條','三明治5天','d',29,2.4,1,'C','冷藏7–10天，優先使用',0],
+['b','紅茶包 Teebeutel 50入','1盒','全程飲用','d',29,1.5,0.1,'R','1–2年（亦可自台灣帶）',0],
+['b','綜合堅果 Studentenfutter 400g','2包','高山行動糧(每人每天約一小把)','d',29,5.6,0.8,'R','3–6個月',0],
+['k','茉莉香米 Jasmin-Reis','2.5kg','白飯5餐(2/4–2/6，6人×約70g生米)','a',28,5.5,2.5,'R','乾燥1年以上；煮熟後常溫勿超過6小時',0],
+['k','冬粉 200g','3包','午餐①沖泡冬粉湯(300g)＋晚餐④鍋物(200g)','a',28,5.4,0.6,'R','2年以上',0],
+['k','袋裝泡麵（Nissin／Mama 等）','6包','午餐④(2/9)每人1包，沖泡','a',28,5.4,0.5,'R','約6–9個月(看包裝)',0],
+['k','雞湯塊 Hühnerbrühe','1盒(12塊)','午餐①、晚餐④調味','d',29,2,0.12,'R','約1年',0],
+['k','醬油 Kikkoman 250ml','1瓶','全部熱食調味','a',28,3.2,0.35,'R','未開封2年；開封後涼處/冷藏數月',0],
+['k','芝麻油 150ml','1瓶','午餐①、晚餐③④','a',28,3,0.2,'R','開封後涼處6個月',0],
+['k','辣豆瓣醬','1罐','晚餐③麻婆豆腐(2/6)','a',28,2.8,0.4,'R','未開封1年；開封冷藏數月',0],
+['k','韓式泡菜 500g','1罐','晚餐④部隊鍋(2/7)','a',30,3.5,0.55,'C','未開封冷藏1–3個月；持續發酵，開蓋小心',0],
+['k','日式咖哩塊（S&B Golden Curry）','2盒','午餐②(2/5)，6人約用1–1.5盒','a',28,6.8,0.2,'R','約1年',0],
+['k','糖500g、鹽500g、胡椒、玉米澱粉250g','各1','全部調味、勾芡','d',29,4,1.3,'R','長期',0],
+['k','葵花油 1L','1瓶','全部炒煮','d',29,2.5,0.95,'R','約1年；開封後3個月內',0],
+['v','大蒜3球＋薑200g','1組','全部熱食','a',30,3,0.4,'R','涼處2–4週',0],
+['v','洋蔥 1kg','1袋','咖哩、肉燥、薑燒、炒雞','d',29,1.5,1,'R','涼暗處3–4週',0],
+['v','馬鈴薯 2kg','1袋','午餐②咖哩（也可到瑞士再買）','d',29,2.8,2,'R','涼暗處3–4週',1],
+['v','紅蘿蔔 1kg','1袋','午餐②咖哩（也可到瑞士再買）','d',29,1.3,1,'C','冷藏2–3週',1],
+['v','高麗菜 1顆(約1kg)','1顆','晚餐③炒高麗菜（6人份）','d',29,1.3,1,'C','冷藏2–3週（剝外葉）',0],
+['v','大白菜 1顆(約1kg)','1顆','午餐①白菜絲、晚餐④鍋物、午餐④配料','a',30,2.2,1,'C','冷藏約2週',0],
+['m','板豆腐（真空）400g','4盒','晚餐③麻婆(2盒)＋晚餐④鍋物(2盒)','a',30,8,1.6,'C','未開封約1–2個月(看日期，須>2/8)；開封泡水冷藏2–3天',0],
+['m','維也納香腸 Wiener 8入','2包','午餐①切片(約4條)＋晚餐④(約12條)','d',29,5,0.7,'C','未開封約2–3週(看日期，須>2/8)',0],
+['u','夾鏈袋（中/大）','各1盒','分裝、備料、包液體防漏','d',29,3,0.2,'R','—',0],
+['u','旅行電熱水壺 0.5–1L（選配）','1個','沖泡午餐①(2/3)與④(2/9)用；若飯店房內有就不用買','d',29,10,0.7,'R','—',1],
+['s','豬肉薄片（Geschnetzeltes／薄切）','800g','晚餐①薑燒豬肉(2/4)','s',4,24,0.8,'C','2/4買當天用；剩餘冷藏≤2天',0],
+['s','去骨雞腿肉（Pouletschenkel）','1.3kg','午餐②咖哩(600g,2/5早)＋晚餐②(700g,2/5晚)','s',4,26,1.3,'C','冷藏≤2天，2/5用完',0],
+['s','豬絞肉（純豬）','800g','午餐③滷肉燥(500g,2/6早)＋晚餐③麻婆(300g,2/6晚)','s',4,16,0.8,'C','絞肉易壞：最好2/5傍晚買；若2/4買，有冷凍庫就冷凍',0],
+['s','青花菜／菠菜等青菜','700g','晚餐①炒青菜','s',4,6,0.7,'C','冷藏3–5天',0],
+['s','青蔥','2把','全部熱食','s',4,3,0.2,'C','冷藏5–7天',0],
+['s','牛奶 1L（UHT 或鮮奶）','4瓶','早餐B 3天(約3.6L)','s',4,7,4.2,'C','UHT未開封數月；開封後冷藏2–3天',0]
+];
+const CN={b:'早餐食材',k:'午晚餐主食與調味',v:'蔬菜',m:'豆腐・香腸',u:'用品',s:'瑞士補買（2/4 起，不用從德國帶）'};
+const SH={a:{n:'亞洲超市',t:'Go Asia（火車站前 Bahnhofplatz 1，網路資料：週一至週六約 11:00–24:00，週日休息）；XIN XIN（Bayerstr. 27，離火車站約 90 公尺）。從飯店區搭 S-Bahn 往中央車站約 2 站（請以 App 確認）。',u:'米、冬粉、泡麵、醬料、泡菜、豆腐、大白菜、薑蒜。'},
+d:{n:'平價超市',t:'與飯店同區（Schwanthalerhöhe）：Lidl im Forum Schwanthalerhöhe（週一至週六 07:30–20:00）、Aldi Süd Theresienhöhe 12（08:00–20:00），週日休息。請用 Google Maps 查步行距離。',u:'吐司、蛋、乳製品、罐頭、油鹽糖、蔬果。價格最低，主力採買處。'},
+f:{n:'備援：Edeka／REWE',t:'Edeka Landsberger Str. 110–114（與飯店同址，週一至週六約 07:00–20:00）；REWE Endelhauser Str. 15（07:00–20:00，週日休息）。',u:'平價超市缺貨時的備援，品項較齊、略貴。'},
+s:{n:'瑞士補買',t:'因特拉肯車站周邊的 Coop／Migros（請用 Google Maps 確認；瑞士商店週日多半休息）。價格約為德國 1.5–2 倍，但只買需要新鮮的肉、青菜、牛奶，約 CHF 80。',u:'豬肉、雞肉、絞肉、青菜、青蔥、牛奶。'}};
+const DY={28:'1/28(四)',29:'1/29(五)',30:'1/30(六)',4:'2/4(四)瑞士'};
+const SN={F:'🧊 冷凍',C:'❄️ 冷藏',R:'🏠 常溫／涼處'};
+const R=D.map((r,i)=>({i,c:r[0],n:r[1],q:r[2],sv:r[3],sh:r[4],d:r[5],p:r[6],w:r[7],t:r[8],f:r[9],o:r[10]}));
+const $=s=>document.querySelector(s);
+let ck={},opt=false,day=0,shp='a';
+try{ck=JSON.parse(localStorage.getItem('muc_ck2')||'{}')}catch(e){}
+const sv=()=>{try{localStorage.setItem('muc_ck2',JSON.stringify(ck))}catch(e){}};
+const foot='<button class="home" onclick="go(\'home\')">⬆ 回到主選單</button>';
+const cur=r=>r.sh=='s'?'CHF ':'€';
+function go(id){document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id==id));window.scrollTo(0,0);}
+function tog(i){ck[i]=!ck[i];sv();renderPlan();}
+function row(r,chk){return '<div class="it'+(ck[r.i]?' done':'')+'">'+(chk?'<input type="checkbox" '+(ck[r.i]?'checked':'')+' onchange="tog('+r.i+')">':'')+'<div><span class="nm">'+r.n+'</span> <b>'+r.q+'</b><div class="mu">'+r.sv+'</div><span class="tg">'+SH[r.sh].n+'</span><span class="tg">'+DY[r.d]+'</span><span class="tg">約'+cur(r)+r.p.toFixed(1)+'</span></div></div>';}
+const eur=l=>l.filter(r=>r.sh!='s').reduce((a,r)=>a+r.p,0),chf=l=>l.filter(r=>r.sh=='s').reduce((a,r)=>a+r.p,0);
+function renderStat(){const w=R.filter(r=>r.sh!='s').reduce((a,r)=>a+r.w,0);
+$('#stat').innerHTML='<div>需求：8天早餐＋4天高山午餐＋4天晚餐（6人）</div><div class="big">德國約 €'+Math.round(eur(R))+'＋瑞士約 CHF '+Math.round(chf(R))+'</div><div class="mu">自德國攜帶約 '+w.toFixed(0)+' kg；共 '+R.length+' 項，已勾選 '+Object.values(ck).filter(Boolean).length+' 項</div>';}
+const T=[
+['1/27(三)','搭機離境（長榮 BR071，23:25 自桃園起飛）','',''],
+['1/28(四)','抵達慕尼黑 07:05；市區觀光（卡爾廣場、新市政廳、王宮）','Hampton by Hilton Munich City West（3晚，含早餐）','🛒 採買日①：回程經中央車站，在亞洲超市買乾貨（米、冬粉、泡麵、醬料）',1],
+['1/29(五)','寧芬堡宮、奧林匹克公園、市區','同上','🛒 採買日②：晚上到飯店同區 Lidl／Aldi 買大宗（20:00 前）',1],
+['1/30(六)','國王湖一日遊','同上','🛒 採買日③：回程經中央車站，Go Asia 買豆腐、泡菜、大白菜、薑蒜（約營業至 24:00）',1],
+['1/31(日)','慕尼黑→聖加侖→琉森（超市休息）','Waldstaetterhof Swiss Quality，琉森4晚（不含早餐）','移動日：冷藏品放飯店冰箱／保冷'],
+['2/1(一)','琉森→瑞吉山、Stoos','同上','早餐A：冷食三明治'],
+['2/2(二)','蘇黎世、萊茵瀑布','同上','早餐A'],
+['2/3(三)','鐵力士山（自助午餐）','同上','早餐A＋午餐①：沖泡雞湯冬粉'],
+['2/4(四)','琉森→因特拉肯','Apartment Alpegloggli，因特拉肯4晚（不含早餐，公寓）','早餐A；🛒 到站後 Coop/Migros 補買肉、青菜、牛奶；晚餐①薑燒豬肉',1],
+['2/5(五)','少女峰（自助午餐）','同上','早餐A；午餐②咖哩雞肉飯；晚餐②番茄炒蛋＋洋蔥炒雞'],
+['2/6(六)','First 雪地活動（自助午餐）','同上','早餐B：麥片優格；午餐③滷肉燥飯＋滷蛋；晚餐③麻婆豆腐'],
+['2/7(日)','伯恩、圖恩（瑞士商店週日多休息）','同上','早餐B；晚餐④泡菜部隊鍋'],
+['2/8(一)','因特拉肯→策馬特','Alpenblick Zermatt，3晚（含早餐）','早餐B（最後一份自備早餐）'],
+['2/9(二)','Gornergrat（自助午餐）','同上','午餐④：泡麵沖泡'],
+['2/10(三)','馬特洪峰冰川天堂（自助午餐）','同上','（可選）第5份午餐：多買一份泡麵即可']];
+function renderTrip(){$('#tripList').innerHTML=T.map(t=>'<div class="cd day'+(t[4]?' shop':'')+'"><b>'+t[0]+'</b> '+t[1]+(t[2]?'<div class="mu">🏨 '+t[2]+'</div>':'')+(t[3]?'<div>'+t[3]+'</div>':'')+'</div>').join('');}
+function renderShop(){
+$('#shopCards').innerHTML=Object.keys(SH).map(k=>'<div class="cd"><h3>'+SH[k].n+'</h3><div class="mu">'+SH[k].t+'</div><div>👉 '+SH[k].u+'</div></div>').join('');
+$('#shopChips').innerHTML=Object.keys(SH).map(k=>'<button class="chip'+(shp==k?' on':'')+'" onclick="shp=\''+k+'\';renderShop()">'+SH[k].n+'（'+R.filter(r=>r.sh==k).length+'項）</button>').join('');
+const l=R.filter(r=>r.sh==shp);$('#shopList').innerHTML=(l.length?l.map(r=>row(r,false)).join(''):'<div class="mu">此店為備援，未列固定採買項目。</div>')+foot;}
+function renderPlan(){
+$('#dayChips').innerHTML=[0,28,29,30,4].map(d=>'<button class="chip'+(day==d?' on':'')+'" onclick="day='+d+';renderPlan()">'+(d?DY[d]:'全部')+'</button>').join('');
+const l=R.filter(r=>!day||r.d==day);let h='';
+Object.keys(CN).forEach(c=>{const x=l.filter(r=>r.c==c);if(x.length)h+='<div class="cd"><h3>'+CN[c]+'</h3>'+x.map(r=>row(r,true)).join('')+'</div>';});
+$('#planList').innerHTML=h+'<div class="cd">本頁小計：約 €'+eur(l).toFixed(0)+(chf(l)?'＋CHF '+chf(l).toFixed(0):'')+'</div><div class="warn">採買順序：1/28 亞洲超市乾貨 → 1/29 平價超市大宗（含冷藏品，請飯店協助冷藏）→ 1/30 回程經中央車站買豆腐、泡菜、大白菜、薑蒜 → 2/4 因特拉肯補買肉與青菜。1/31(日) 超市休息。</div>'+foot;
+const n=R.filter(r=>ck[r.i]).length;$('#prog').textContent='已購買 '+n+' / '+R.length+' 項';$('#pb').style.width=(n/R.length*100)+'%';renderStat();}
+function renderStore(){let h='';['F','C','R'].forEach(t=>{const x=R.filter(r=>r.t==t);if(x.length)h+='<h2>'+SN[t]+'</h2><div class="cd">'+x.map(r=>'<div class="it"><div><span class="nm">'+r.n+'</span> <span class="tg">'+r.q+'</span>'+(r.sh=='s'?'<span class="tg">瑞士購買</span>':'')+'<div class="mu">'+r.f+'</div></div></div>').join('')+'</div>';});
+$('#storeList').innerHTML=h+'<div class="warn">生肉不從德國帶：2/4 在因特拉肯買，放公寓冰箱，2/6 前用完。</div>'+foot;}
+const M=[
+['早餐A（2/1–2/5，共5天）三明治｜冷食','吐司2片/人＋起司或火腿＋番茄＋小黃瓜；其中3天改鮪魚美乃滋；塗花生醬或奶油','琉森飯店無廚房也能做：前晚把番茄、小黃瓜切好用夾鏈袋冷藏，早上組裝即可。'],
+['早餐B（2/6–2/8，共3天）麥片優格｜冷食','燕麥＋Müsli 約50g/人＋優格1杯＋牛奶＋蘋果切塊','前晚用優格＋燕麥浸泡成隔夜燕麥，早上加水果與堅果；牛奶在因特拉肯買。2/8 當天要趕到策馬特，早起備好。'],
+['午餐① 2/3 鐵力士山｜沖泡雞湯冬粉（琉森，不開火）','冬粉約300g、雞湯塊、醬油、芝麻油、香腸片、大白菜絲','前晚把白菜絲、香腸片分袋。早上用房間電熱水壺燒滾水，倒入預熱過的保溫罐，放入剪短的冬粉＋雞湯塊＋醬油＋料，悶10分鐘；6人約用2個保溫罐。'],
+['午餐② 2/5 少女峰｜咖哩雞肉飯（因特拉肯公寓）','雞腿肉600g、馬鈴薯、紅蘿蔔、洋蔥、咖哩塊、白飯','前晚煮好白飯放冰箱，早上炒雞肉洋蔥，加蔬菜與水煮15分鐘，離火加咖哩塊溶化；飯與咖哩分兩個保溫罐。'],
+['午餐③ 2/6 First｜滷肉燥飯＋滷蛋（因特拉肯公寓）','豬絞肉500g、洋蔥、醬油、糖、薑、水煮蛋6顆、白飯','絞肉炒香，加洋蔥、醬油、糖、水小火煮30分鐘；蛋先水煮，放入滷10分鐘。前晚先煮好滷肉燥，早上加熱裝罐更省時。'],
+['午餐④ 2/9 Gornergrat｜泡麵沖泡（策馬特）','袋裝泡麵6包、大白菜絲、香腸片','用房間電熱水壺或早餐區滾水，泡麵（先掰小）放保溫罐，倒入滾水＋調味包，悶3–4分鐘；配料另袋，到現場放入。'],
+['晚餐① 2/4 薑燒豬肉＋炒青菜＋白飯（抵達日）','豬肉片800g、薑、洋蔥、醬油、糖、青花菜、白飯','肉片拌醬油、糖、薑泥醃10分鐘，大火快炒洋蔥與肉；青菜蒜末快炒。抵達日以最快上桌為原則。'],
+['晚餐② 2/5 番茄炒蛋＋洋蔥炒雞＋白飯','蛋8顆、番茄、雞腿肉700g、洋蔥','先炒蛋盛起，炒番茄出汁後回鍋；雞肉切塊與洋蔥醬油糖炒熟。'],
+['晚餐③ 2/6 麻婆豆腐＋炒高麗菜＋白飯','豬絞肉300g、豆腐2盒、辣豆瓣醬、蒜、玉米澱粉水、高麗菜','絞肉炒香加豆瓣醬，加水與豆腐煮5分鐘，勾薄芡；高麗菜蒜片大火快炒。'],
+['晚餐④ 2/7 泡菜部隊鍋（用不易壞的食材，週日商店休息）','香腸、泡菜、豆腐2盒、大白菜、冬粉、雞湯塊','鍋中加水與雞湯塊，放泡菜、白菜煮10分鐘，再入豆腐、香腸、冬粉煮熟。']];
+function renderCook(){$('#cookList').innerHTML=M.map(m=>'<details><summary>'+m[0]+'</summary><p><b>食材：</b>'+m[1]+'</p><p><b>做法：</b>'+m[2]+'</p></details>').join('')+'<div class="warn">日期可依實際行程對調：越早吃的餐用越新鮮的食材，越晚吃的用不易壞的食材。2/10 若也要帶午餐，可再買一份泡麵。</div>'+foot;}
+function renderBag(){const l=R.filter(r=>r.sh!='s'&&!(opt&&r.o));const w=l.reduce((a,r)=>a+r.w,0),p=eur(l);
+const lq=R.filter(r=>/醬油|芝麻油|葵花油|辣豆瓣|泡菜/.test(r.n)).reduce((a,r)=>a+r.w,0);
+$('#bagBox').innerHTML='<div class="cd"><div class="big">'+w.toFixed(1)+' kg ・ 每人分擔約 '+(w/6).toFixed(1)+' kg</div><div class="mu">德國部分約 €'+p.toFixed(0)+'；體積粗估約 40–60 L（約一只 24 吋行李箱）。瑞士補買的肉、牛奶不用背。</div><div class="chips"><button class="chip'+(opt?' on':'')+'" onclick="opt=!opt;renderBag()">'+(opt?'已排除':'排除')+'「可瑞士補買／可省略」項目（優格、水果、番茄、馬鈴薯、紅蘿蔔、電熱水壺）</button></div></div>'+
+'<h2>佔空間大／重的項目</h2><ul><li>蘋果橘子 4 kg、馬鈴薯 2 kg 最重，建議到瑞士再買。</li><li>吐司 5 包體積大：壓平裝大夾鏈袋，或放在手提袋最上層。</li><li>雞蛋 30 顆易碎：用硬盒並放衣物中間；也可減為 20 顆。</li></ul>'+
+'<h2>建議</h2><ul><li>分 6 人攜帶，每人約 '+(w/6).toFixed(1)+' kg；一人負責一類（乾貨／冷藏／醬料…）。</li><li>醬油、油、豆瓣醬、泡菜約 '+lq.toFixed(1)+' kg，放託運並用夾鏈袋包好；機上手提液體受 100ml 限制。</li><li>火腿＋香腸約 1.2 kg 自德國帶入瑞士，遠低於瑞士每人每日 1 kg 肉品免稅額；生肉在瑞士購買，無須過海關。</li><li>3 天內要用的冷藏品（火腿、起司、優格、奶油）放保冷袋手提，抵達琉森立刻入冰箱。</li><li>行程中另有拉行李到車站託運的日子（2/3、2/6 等），食材請分散在各人行李，不要集中在一只箱子。</li><li>請確認航空公司託運行李額度，與其他物品合計後再決定是否減量。</li></ul>'+foot;}
+renderStat();renderTrip();renderShop();renderPlan();renderStore();renderCook();renderBag();
+</script></body></html>
